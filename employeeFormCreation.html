@@ -1,0 +1,29 @@
+<template>
+  <lightning-card title="Employee Onboarding Wizard">
+    <template if:true={showStep1}>
+        <c-employee-step-1 data={employeeData}
+        onvaluechange={handleValueChange}></c-employee-step-1>
+        <lightning-button variant="brand" label="Next" onclick={next}>
+
+        </lightning-button>
+    </template>
+    <template if:true={showStep2}>
+        <c-employee-step-2 data={employeeData} onvaluechange={handleValueChange}>
+
+        </c-employee-step-2>
+        <lightning-button variant="brand" label="Previous" onclick={previous}>
+
+        </lightning-button>
+        <lightning-button variant="brand" label="Next" onclick={next}>
+
+        </lightning-button>
+    </template>
+    <template if:true={showStep3}>
+        <c-employee-step-3 data={employeeData}>
+        </c-employee-step-3>
+        <lightning-button label="Previous" onclick={previous}>
+        </lightning-button>
+        <lightning-button variant="brand" label="submit" onclick={handleSubmit}></lightning-button>
+        </template>   
+  </lightning-card>  
+</template>
